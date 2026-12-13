@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Reminders for Thunderbird (macOS) – v1.9.0</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --pill-bg: rgba(120, 120, 128, 0.14);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --card: #2c2c2e;
+        --pill-bg: rgba(255, 255, 255, 0.12);
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #0a84ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", "Apple SD Gothic Neo", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--pill-bg);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] {
+      color: #ffffff;
+      background: var(--accent);
+      font-weight: 600;
+    }
+    .lang-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lang-panel[hidden] {
+      display: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    h2 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ol { margin: 0; padding-inline-start: 22px; }
+    li { margin-bottom: 7px; }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(120, 120, 128, 0.14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="lang-bar" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="true">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">Italiano</button>
+      <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">Português</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">العربية</button>
+    </nav>
+
+    <!-- Deutsch -->
+    <div class="lang-panel" data-panel="de" lang="de" dir="ltr">
+      <section class="card">
+        <h1>Apple Reminders für Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Erstellt per Klick aus jeder Thunderbird-E-Mail eine Aufgabe in Apple Erinnerungen – mit Ziel-Liste, Datum &amp; Uhrzeit, Priorität, Markierung, bereinigtem Textauszug und klickbarem Rücksprung-Link. Unterstützt 65 Weltsprachen inkl. Rechts-nach-links (RTL).</p>
+      </section>
+      <section class="card">
+        <h2>Einmalige Einrichtung auf dem Mac</h2>
+        <ol>
+          <li>Öffne <code>1-Setup-Mac.command</code> per Doppelklick (bei macOS-Sicherheitsabfrage: <strong>Rechtsklick → Öffnen</strong>).</li>
+          <li>Das Skript installiert den lokalen Python-3-Native-Messaging-Host und <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) unter <code>~/Library/Application Support/tb-apple-reminders/</code> und registriert das Manifest unter <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Installiere das Add-on in Thunderbird über den Add-on-Manager (oder lade die <code>.xpi</code>-Datei über <strong>Add-on aus Datei installieren…</strong>).</li>
+          <li>Bestätige beim ersten Senden die einmalige macOS-Freigabe für den Zugriff auf <strong>Erinnerungen</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Datenschutz, Projektseite &amp; Deinstallation</h2>
+        <p><strong>100 % lokal:</strong> Alle Daten verbleiben ausschließlich auf deinem Mac – keinerlei Server-Übertragung, keine Telemetrie.</p>
+        <p><strong>Projekt &amp; Updates:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Zum Entfernen des Mac-Begleitskripts einfach <code>Uninstall-Mac.command</code> per Doppelklick ausführen.</p>
+      </section>
+    </div>
+
+    <!-- English -->
+    <div class="lang-panel" data-panel="en" lang="en" dir="ltr" hidden>
+      <section class="card">
+        <h1>Send to Apple Reminders for Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Turn any Thunderbird email into an Apple Reminders task in one click — with list selection, due date &amp; optional time, priority, flag, cleaned plain-text excerpt, and a clickable return link. Supports 65 world languages including RTL.</p>
+      </section>
+      <section class="card">
+        <h2>One-Time Mac Setup</h2>
+        <ol>
+          <li>Double-click <code>1-Setup-Mac.command</code> (if macOS Gatekeeper prompts: <strong>right-click → Open</strong>).</li>
+          <li>The script installs the local Python 3 native messaging host and <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) into <code>~/Library/Application Support/tb-apple-reminders/</code> and registers the manifest at <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Install the add-on in Thunderbird from the Add-on Manager (or load the <code>.xpi</code> file via <strong>Install Add-on From File…</strong>).</li>
+          <li>Approve the one-time macOS Automation permission for <strong>Reminders</strong> on first use.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Privacy, Project Page &amp; Uninstall</h2>
+        <p><strong>100% local:</strong> All data stays exclusively on your Mac — no external servers, no analytics, no telemetry.</p>
+        <p><strong>Project &amp; Updates:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>To remove the Mac companion helper completely, simply double-click <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+
+    <!-- Français -->
+    <div class="lang-panel" data-panel="fr" lang="fr" dir="ltr" hidden>
+      <section class="card">
+        <h1>Apple Rappels pour Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Créez en un clic une tâche dans Apple Rappels à partir de n’importe quel e-mail Thunderbird – avec choix de liste, date et heure, priorité, drapeau, extrait nettoyé et lien cliquable de retour. Prend en charge 65 langues dont RTL.</p>
+      </section>
+      <section class="card">
+        <h2>Configuration unique sur Mac</h2>
+        <ol>
+          <li>Double-cliquez sur <code>1-Setup-Mac.command</code> (en cas d’alerte macOS Gatekeeper : <strong>clic droit → Ouvrir</strong>).</li>
+          <li>Le script installe l’hôte local Python 3 et <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) dans <code>~/Library/Application Support/tb-apple-reminders/</code> puis enregistre le manifeste dans <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Installez l’extension dans Thunderbird via le gestionnaire de modules (ou <strong>Installer un module depuis un fichier…</strong> avec le fichier <code>.xpi</code>).</li>
+          <li>Lors du premier envoi, autorisez l’accès unique de macOS à l’application <strong>Rappels</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Confidentialité, projet et désinstallation</h2>
+        <p><strong>100 % local :</strong> Toutes les données restent uniquement sur votre Mac – aucun serveur externe, aucune télémétrie.</p>
+        <p><strong>Projet &amp; mises à jour :</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Pour désinstaller complètement l’assistant Mac, double-cliquez sur <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+
+    <!-- Italiano -->
+    <div class="lang-panel" data-panel="it" lang="it" dir="ltr" hidden>
+      <section class="card">
+        <h1>Apple Promemoria per Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Trasforma qualsiasi e-mail di Thunderbird in un promemoria Apple con un clic: lista di destinazione, data e ora, priorità, contrassegno, estratto pulito e link cliccabile per riaprire l’e-mail. Supporta 65 lingue incluso RTL.</p>
+      </section>
+      <section class="card">
+        <h2>Configurazione iniziale su Mac</h2>
+        <ol>
+          <li>Fai doppio clic su <code>1-Setup-Mac.command</code> (se macOS mostra un avviso di sicurezza: <strong>clic destro → Apri</strong>).</li>
+          <li>Lo script installa l’host locale Python 3 e <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) in <code>~/Library/Application Support/tb-apple-reminders/</code> e registra il manifest in <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Installa il componente aggiuntivo in Thunderbird dal Gestore componenti aggiuntivi (o tramite <strong>Installa componente aggiuntivo da file…</strong> con il file <code>.xpi</code>).</li>
+          <li>Al primo invio, consenti l’accesso una tantum di macOS a <strong>Promemoria</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Privacy, pagina del progetto e disinstallazione</h2>
+        <p><strong>100% locale:</strong> Tutti i dati rimangono esclusivamente sul tuo Mac — nessun server esterno, nessuna telemetria.</p>
+        <p><strong>Progetto e aggiornamenti:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Per rimuovere l’helper Mac, fai doppio clic su <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+
+    <!-- Español -->
+    <div class="lang-panel" data-panel="es" lang="es" dir="ltr" hidden>
+      <section class="card">
+        <h1>Recordatorios de Apple para Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Convierte cualquier correo de Thunderbird en una tarea en Recordatorios de Apple con un clic: lista, fecha y hora, prioridad, indicador, extracto limpio y enlace clicable de vuelta al correo. Compatible con 65 idiomas incluido RTL.</p>
+      </section>
+      <section class="card">
+        <h2>Configuración única en Mac</h2>
+        <ol>
+          <li>Haz doble clic en <code>1-Setup-Mac.command</code> (si macOS muestra una advertencia de seguridad: <strong>clic derecho → Abrir</strong>).</li>
+          <li>El script instala el host local de Python 3 y <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) en <code>~/Library/Application Support/tb-apple-reminders/</code> y registra el manifiesto en <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Instala el complemento en Thunderbird desde el Administrador de complementos (o con <strong>Instalar complemento desde archivo…</strong> usando el archivo <code>.xpi</code>).</li>
+          <li>En el primer uso, aprueba el permiso único de macOS para acceder a <strong>Recordatorios</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Privacidad, proyecto y desinstalación</h2>
+        <p><strong>100 % local:</strong> Todos los datos permanecen exclusivamente en tu Mac; sin servidores externos ni telemetría.</p>
+        <p><strong>Proyecto y actualizaciones:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Para eliminar el asistente de Mac por completo, haz doble clic en <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+
+    <!-- Português -->
+    <div class="lang-panel" data-panel="pt" lang="pt" dir="ltr" hidden>
+      <section class="card">
+        <h1>Lembretes da Apple para Thunderbird (macOS) – v1.9.0</h1>
+        <p class="muted">Transforme qualquer e-mail do Thunderbird numa tarefa nos Lembretes da Apple com um clique — com lista, data e hora, prioridade, sinalizador, texto limpo e ligação clicável de regresso ao e-mail. Suporta 65 idiomas incluindo RTL.</p>
+      </section>
+      <section class="card">
+        <h2>Configuração única no Mac</h2>
+        <ol>
+          <li>Faça duplo clique em <code>1-Setup-Mac.command</code> (se o macOS exibir um aviso: <strong>clique com o botão direito → Abrir</strong>).</li>
+          <li>O script instala o host local Python 3 e <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) em <code>~/Library/Application Support/tb-apple-reminders/</code> e regista o manifesto em <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>Instale a extensão no Thunderbird através do Gestor de extensões (ou selecione <strong>Instalar extensão a partir de ficheiro…</strong> com o ficheiro <code>.xpi</code>).</li>
+          <li>Na primeira utilização, autorize o acesso único do macOS aos <strong>Lembretes</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Privacidade, projeto e desinstalação</h2>
+        <p><strong>100% local:</strong> Todos os dados permanecem exclusivamente no seu Mac — sem servidores externos nem telemetria.</p>
+        <p><strong>Projeto e atualizações:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Para remover o assistente do Mac, basta fazer duplo clique em <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+
+    <!-- 简体中文 -->
+    <div class="lang-panel" data-panel="zh" lang="zh-CN" dir="ltr" hidden>
+      <section class="card">
+        <h1>Thunderbird 发送至 Apple 提醒事项 (macOS) – v1.9.0</h1>
+        <p class="muted">一键将 Thunderbird 邮件创建为 macOS 提醒事项任务，支持选择列表、截止日期与可选时间、优先级、旗标、清理后的纯文本摘要以及可点击返回原邮件的短链接。支持 65 种语言（含 RTL）。</p>
+      </section>
+      <section class="card">
+        <h2>Mac 一次性安装步骤</h2>
+        <ol>
+          <li>双击运行 <code>1-Setup-Mac.command</code>（如 macOS 弹出安全提示，请<strong>右键点击 → 打开</strong>）。</li>
+          <li>脚本会将本地 Python 3 宿主脚本与 <code>TBrenoLinkHandler.app</code>（<code>tbmid://</code>）安装到 <code>~/Library/Application Support/tb-apple-reminders/</code>，并在 <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code> 注册清单。</li>
+          <li>在 Thunderbird 的附加组件管理器中安装本扩展（或通过<strong>从文件安装附加组件…</strong>选择 <code>.xpi</code> 文件）。</li>
+          <li>首次发送邮件时，请在 macOS 弹窗中允许访问<strong>提醒事项</strong>。</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>隐私说明、项目主页与卸载</h2>
+        <p><strong>100% 本地运行：</strong>所有数据仅保留在您的 Mac 本地，不连接任何外部服务器，无任何遥测或追踪。</p>
+        <p><strong>项目与更新：</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>如需彻底卸载 Mac 辅助脚本，只需双击运行 <code>Uninstall-Mac.command</code>。</p>
+      </section>
+    </div>
+
+    <!-- 日本語 -->
+    <div class="lang-panel" data-panel="ja" lang="ja" dir="ltr" hidden>
+      <section class="card">
+        <h1>Thunderbird から Apple リマインダーへ送信 (macOS) – v1.9.0</h1>
+        <p class="muted">Thunderbird のメールをワンクリックで Apple リマインダーに登録します。リスト選択、期限日・時刻、優先順位、フラグ、整形済み本文抜粋、元のメールを開くクリック可能なリンクに対応。RTL を含む 65 言語をサポートします。</p>
+      </section>
+      <section class="card">
+        <h2>Mac での初回セットアップ</h2>
+        <ol>
+          <li><code>1-Setup-Mac.command</code> をダブルクリックします（macOS の警告が出た場合は<strong>右クリック → 開く</strong>）。</li>
+          <li>ローカルの Python 3 ホストと <code>TBrenoLinkHandler.app</code>（<code>tbmid://</code>）が <code>~/Library/Application Support/tb-apple-reminders/</code> にインストールされ、<code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code> が登録されます。</li>
+          <li>Thunderbird のアドオンマネージャからアドオンをインストールします（または<strong>ファイルからアドオンをインストール…</strong>で <code>.xpi</code> を選択）。</li>
+          <li>初回送信時に、macOS の<strong>リマインダー</strong>へのアクセス許可を承認してください。</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>プライバシー・プロジェクト・アンインストール</h2>
+        <p><strong>完全ローカル動作：</strong>すべてのデータは Mac 内でのみ処理され、外部サーバーへの送信やトラッキングは一切ありません。</p>
+        <p><strong>プロジェクトと最新情報：</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>Mac ヘルパーを削除するには、<code>Uninstall-Mac.command</code> をダブルクリックしてください。</p>
+      </section>
+    </div>
+
+    <!-- العربية (RTL) -->
+    <div class="lang-panel" data-panel="ar" lang="ar" dir="rtl" hidden>
+      <section class="card">
+        <h1>تذكيرات Apple لـ Thunderbird (macOS) – الإصدار 1.9.0</h1>
+        <p class="muted">حوّل أي رسالة بريد في Thunderbird إلى مهمة في تطبيق التذكيرات على macOS بنقرة واحدة — مع اختيار القائمة، وتاريخ ووقت الاستحقاق، والأولوية، والعلامة، ومقتطف نصي منقّى، ورابط قابل للنقر للعودة إلى الرسالة الأصلية. يدعم 65 لغة عالمية بما فيها الكتابة من اليمين إلى اليسار (RTL).</p>
+      </section>
+      <section class="card">
+        <h2>الإعداد لمرة واحدة على جهاز Mac</h2>
+        <ol>
+          <li>انقر نقرًا مزدوجًا على <code>1-Setup-Mac.command</code> (إذا ظهر تنبيه أمان من macOS: <strong>انقر بزر الفأرة الأيمن ← فتح</strong>).</li>
+          <li>يقوم السكربت بتثبيت المضيف المحلي Python 3 وتطبيق <code>TBrenoLinkHandler.app</code> (<code>tbmid://</code>) داخل <code>~/Library/Application Support/tb-apple-reminders/</code> وتسجيل ملف البيان في <code>~/Library/Mozilla/NativeMessagingHosts/tb_apple_reminders.json</code>.</li>
+          <li>ثبّت الإضافة في Thunderbird عبر مدير الإضافات (أو عبر <strong>تثبيت إضافة من ملف…</strong> باستخدام ملف <code>.xpi</code>).</li>
+          <li>عند أول استخدام، وافق على إذن macOS للوصول إلى تطبيق <strong>التذكيرات</strong>.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>الخصوصية، صفحة المشروع، وإلغاء التثبيت</h2>
+        <p><strong>محلي بنسبة 100%:</strong> تبقى جميع بياناتك محليًا على جهاز Mac فقط — دون أي خوادم خارجية أو تتبع أو قياس عن بُعد.</p>
+        <p><strong>المشروع والتحديثات:</strong> <a href="https://github.com/balzerchristoph-lang/tb-apple-reminders">https://github.com/balzerchristoph-lang/tb-apple-reminders</a></p>
+        <p>لإزالة الأداة المساعدة بالكامل من جهاز Mac، انقر نقرًا مزدوجًا على <code>Uninstall-Mac.command</code>.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll(".lang-btn"));
+      const panels = Array.from(document.querySelectorAll(".lang-panel"));
+      const supported = new Set(panels.map((p) => p.dataset.panel));
+
+      function activate(lang) {
+        const chosen = supported.has(lang) ? lang : "en";
+        const isRtl = chosen === "ar";
+        document.documentElement.lang = chosen === "zh" ? "zh-CN" : chosen;
+        document.documentElement.dir = isRtl ? "rtl" : "ltr";
+        for (const btn of buttons) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === chosen));
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.panel !== chosen;
+        }
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => activate(btn.dataset.lang));
+      }
+
+      const rawNav = (navigator.language || "de").toLowerCase().split("-")[0];
+      activate(supported.has(rawNav) ? rawNav : "en");
+    })();
+  </script>
+</body>
+</html>
